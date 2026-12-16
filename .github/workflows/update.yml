@@ -1,0 +1,25 @@
+name: Update Ibex CLI
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ibex-formula
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 -m unittest
+      - run: python3 update.py
+      - name: Commit verified formula
+        run: |
+          test -f Formula/ibex-cli.rb || exit 0
+          ruby -c Formula/ibex-cli.rb
+          git add Formula/ibex-cli.rb
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: update Ibex CLI from PyPI'
+          git push
