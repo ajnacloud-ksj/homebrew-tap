@@ -1,7 +1,9 @@
 name: Update Ibex CLI
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    # Hourly: GitHub starts scheduled runs late (3-5 h) or skips them, and a 6-hour cron left a
+    # new ibex-cli off Homebrew for up to ~10 h. A run with no new release commits nothing.
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
