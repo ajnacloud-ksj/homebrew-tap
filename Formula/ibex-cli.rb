@@ -1,16 +1,16 @@
 class IbexCli < Formula
   desc "Run an app on a personal developer branch"
   homepage "https://pypi.org/project/ibex-cli/"
-  url "https://files.pythonhosted.org/packages/39/ef/917d8b458483b082f760e5ce9c61657943e5fa9127c7dd41314ddfca0540/ibex_cli-0.12.0-py3-none-any.whl", using: :nounzip
-  version "0.12.0"
-  sha256 "8ce0dbc5efffbca9ec0525dafd368b978c40e12deb39d007a68485035df4a13f"
+  url "https://files.pythonhosted.org/packages/11/91/46b18391e2bc99adc2c63d7643edbcda6a8217b1a8ca1789706036f797d3/ibex_cli-0.13.0-py3-none-any.whl", using: :nounzip
+  version "0.13.0"
+  sha256 "2c21b6713a9c334e7eb41decf13c1be0fdf5e28d6dd3ddd0c5e96274424343dc"
 
   depends_on "python@3.12"
 
   def install
     system Formula["python@3.12"].opt_bin/"python3.12", "-m", "venv", libexec
     system libexec/"bin/python", "-m", "pip", "--isolated", "install",
-           "--only-binary=:all:", buildpath/"ibex_cli-0.12.0-py3-none-any.whl"
+           "--only-binary=:all:", buildpath/"ibex_cli-0.13.0-py3-none-any.whl"
     bin.install_symlink libexec/"bin/ibex"
   end
 
